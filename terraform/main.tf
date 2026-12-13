@@ -21,3 +21,17 @@ module "auto_scaling" {
   security_group_id  = module.vpc.security_group_id
   target_group_arn   = module.load_balancer.target_group_arn
 }
+
+variable "db_password" {
+  description = "Password for the database"
+  type        = string
+  sensitive   = true
+}
+
+module "database" {
+  source = "./database"
+
+  private_subnet_ids   = module.vpc.private_subnet_ids
+  db_security_group_id = module.vpc.security_group_id
+  db_password          = var.db_password
+}
